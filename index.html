@@ -1656,56 +1656,56 @@
 
         window.onload = () => { loadLocal(); renderApp(); };
     </script>
-    <!-- ==================== BLOQUEO POR CORREO AUTORIZADO (NETLIFY IDENTITY) ==================== -->
-<div id="lexar-auth-gate" style="position:fixed;inset:0;z-index:40;background:#0f172a;color:#f8fafc;display:none;align-items:center;justify-content:center;padding:20px;font-family:'Inter',system-ui,sans-serif;overflow-y:auto;">
+    <!-- ==================== BLOQUEO POR CORREO AUTORIZADO - LITHOLOG PRO (NETLIFY IDENTITY) ==================== -->
+<div id="litho-auth-gate" style="position:fixed;inset:0;z-index:9999;background:#0f172a;color:#f8fafc;display:none;align-items:center;justify-content:center;padding:20px;font-family:'Inter',system-ui,sans-serif;overflow-y:auto;">
   <div style="max-width:420px;width:100%;background:#1e293b;border:1px solid #334155;border-radius:20px;padding:30px 26px;text-align:center;box-shadow:0 25px 50px -12px rgba(0,0,0,0.6);">
-    <div style="width:54px;height:54px;margin:0 auto 14px;border-radius:16px;background:rgba(217,119,6,0.18);border:1px solid rgba(245,158,11,0.4);display:flex;align-items:center;justify-content:center;color:#fbbf24;">
+    <div style="width:54px;height:54px;margin:0 auto 14px;border-radius:16px;background:rgba(16,185,129,0.18);border:1px solid rgba(52,211,153,0.4);display:flex;align-items:center;justify-content:center;color:#34d399;">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
       </svg>
     </div>
     <div style="font-size:11px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#34d399;margin-bottom:6px;">
-      Acceso Restringido • Fuero Penal NQN
+      Acceso Restringido • Geología
     </div>
     <h2 style="font-size:22px;font-weight:800;margin:0 0 8px;color:#ffffff;">
-      LexAr NQN Pro
+      LithoLog Pro
     </h2>
     <p style="font-size:13px;line-height:1.5;color:#cbd5e1;margin:0 0 20px;">
       Esta aplicación es de uso privado. Ingresá con tu correo previamente invitado y autorizado por el administrador.
     </p>
 
-    <button type="button" id="lexar-login-btn" style="width:100%;padding:13px 18px;border-radius:12px;border:none;background:#d97706;color:#ffffff;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 10px 15px -3px rgba(217,119,6,0.35);">
+    <button type="button" id="litho-login-btn" style="width:100%;padding:13px 18px;border-radius:12px;border:none;background:#059669;color:#ffffff;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 10px 15px -3px rgba(5,150,105,0.35);">
       Ingresar con mi correo autorizado
     </button>
 
-    <p id="lexar-auth-status" style="display:none;font-size:12px;color:#fbbf24;margin:12px 0 0;line-height:1.45;"></p>
+    <p id="litho-auth-status" style="display:none;font-size:12px;color:#fbbf24;margin:12px 0 0;line-height:1.45;"></p>
 
     <!-- Separador y botón desplegable de solicitud -->
     <div style="margin-top:18px;padding-top:16px;border-top:1px solid #334155;">
-      <button type="button" id="lexar-toggle-request" style="background:none;border:none;color:#94a3b8;font-size:12px;font-weight:600;cursor:pointer;text-decoration:underline;">
+      <button type="button" id="litho-toggle-request" style="background:none;border:none;color:#94a3b8;font-size:12px;font-weight:600;cursor:pointer;text-decoration:underline;">
         ¿No tenés acceso? Solicitar invitación
       </button>
 
-      <div id="lexar-request-box" style="display:none;margin-top:14px;text-align:left;background:#0f172a;border:1px solid #334155;border-radius:14px;padding:14px;">
+      <div id="litho-request-box" style="display:none;margin-top:14px;text-align:left;background:#0f172a;border:1px solid #334155;border-radius:14px;padding:14px;">
         <!-- Formulario Netlify Forms -->
-        <form id="lexar-invite-form" name="solicitud-acceso-lexar" method="POST" data-netlify="true">
-          <input type="hidden" name="form-name" value="solicitud-acceso-lexar" />
+        <form id="litho-invite-form" name="solicitud-acceso-litholog" method="POST" data-netlify="true">
+          <input type="hidden" name="form-name" value="solicitud-acceso-litholog" />
           <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;">Nombre y apellido</label>
           <input type="text" name="nombre" required placeholder="Ej: Juan Pérez" style="width:100%;box-sizing:border-box;padding:9px 11px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#f8fafc;font-size:13px;margin-bottom:10px;outline:none;" />
 
           <label style="display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;">Correo electrónico a habilitar</label>
           <input type="email" name="correo" required placeholder="tu.correo@gmail.com" style="width:100%;box-sizing:border-box;padding:9px 11px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#f8fafc;font-size:13px;margin-bottom:12px;outline:none;" />
 
-          <button type="submit" id="lexar-request-submit" style="width:100%;padding:10px;border-radius:8px;border:none;background:#0284c7;color:#ffffff;font-size:13px;font-weight:700;cursor:pointer;">
+          <button type="submit" id="litho-request-submit" style="width:100%;padding:10px;border-radius:8px;border:none;background:#0284c7;color:#ffffff;font-size:13px;font-weight:700;cursor:pointer;">
             Enviar solicitud
           </button>
         </form>
 
-        <p id="lexar-request-msg" style="display:none;font-size:12px;color:#34d399;margin:10px 0 0;text-align:center;line-height:1.4;"></p>
+        <p id="litho-request-msg" style="display:none;font-size:12px;color:#34d399;margin:10px 0 0;text-align:center;line-height:1.4;"></p>
 
         <!-- Botón directo a WhatsApp -->
         <div style="margin-top:12px;padding-top:12px;border-top:1px solid #1e293b;text-align:center;">
-          <a id="lexar-wa-btn" href="https://wa.me/5492996582023?text=Hola%2C%20solicito%20invitaci%C3%B3n%20para%20ingresar%20a%20LexAr%20NQN%20Pro.%20Mi%20correo%20es%3A%20" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;padding:9px 12px;border-radius:8px;background:#15803d;color:#ffffff;font-size:12px;font-weight:700;text-decoration:none;">
+          <a id="litho-wa-btn" href="https://wa.me/5492996582023?text=Hola%2C%20solicito%20invitaci%C3%B3n%20para%20ingresar%20a%20LithoLog%20Pro.%20Mi%20correo%20es%3A%20" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;padding:9px 12px;border-radius:8px;background:#15803d;color:#ffffff;font-size:12px;font-weight:700;text-decoration:none;">
             Pedir acceso rápido por WhatsApp
           </a>
         </div>
@@ -1716,14 +1716,14 @@
 
 <script>
 (function () {
-  const gate = document.getElementById('lexar-auth-gate');
-  const loginBtn = document.getElementById('lexar-login-btn');
-  const statusEl = document.getElementById('lexar-auth-status');
-  const toggleReqBtn = document.getElementById('lexar-toggle-request');
-  const reqBox = document.getElementById('lexar-request-box');
-  const reqForm = document.getElementById('lexar-invite-form');
-  const reqMsg = document.getElementById('lexar-request-msg');
-  const reqSubmit = document.getElementById('lexar-request-submit');
+  const gate = document.getElementById('litho-auth-gate');
+  const loginBtn = document.getElementById('litho-login-btn');
+  const statusEl = document.getElementById('litho-auth-status');
+  const toggleReqBtn = document.getElementById('litho-toggle-request');
+  const reqBox = document.getElementById('litho-request-box');
+  const reqForm = document.getElementById('litho-invite-form');
+  const reqMsg = document.getElementById('litho-request-msg');
+  const reqSubmit = document.getElementById('litho-request-submit');
 
   if (window.location.protocol === 'file:') return;
 
@@ -1740,6 +1740,8 @@
       gate.style.display = 'flex';
       gate.style.pointerEvents = 'auto';
     }
+    const badge = document.getElementById('litho-user-badge');
+    if (badge) badge.remove();
   }
 
   function hideGate() {
@@ -1754,24 +1756,26 @@
   }
 
   function mountBadge(user) {
-    const bar = document.getElementById('lexar-backup-floating');
-    if (!bar || document.getElementById('lexar-logout-btn')) return;
+    if (document.getElementById('litho-user-badge')) return;
+    const badge = document.createElement('div');
+    badge.id = 'litho-user-badge';
+    badge.style.cssText = 'position:fixed;bottom:12px;right:12px;z-index:9990;display:flex;align-items:center;gap:8px;background:rgba(15,23,42,0.9);border:1px solid #334155;border-radius:999px;padding:5px 10px;font-family:system-ui,sans-serif;font-size:11px;color:#cbd5e1;backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,0.35);';
 
-    const emailLabel = document.createElement('span');
-    emailLabel.className = 'hidden md:inline text-slate-400 max-w-[140px] truncate pl-1 border-l border-slate-700';
-    emailLabel.textContent = user && user.email ? user.email : '';
+    const emailSpan = document.createElement('span');
+    emailSpan.style.cssText = 'max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+    emailSpan.textContent = user && user.email ? user.email : '';
 
     const logoutBtn = document.createElement('button');
-    logoutBtn.id = 'lexar-logout-btn';
     logoutBtn.type = 'button';
-    logoutBtn.className = 'px-2 py-0.5 rounded-full bg-rose-900/80 hover:bg-rose-700 text-rose-100 font-bold transition-colors';
     logoutBtn.textContent = 'Salir';
+    logoutBtn.style.cssText = 'background:#9f1239;color:#fff;border:none;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;';
     logoutBtn.addEventListener('click', function () {
       if (window.netlifyIdentity) window.netlifyIdentity.logout();
     });
 
-    bar.appendChild(emailLabel);
-    bar.appendChild(logoutBtn);
+    badge.appendChild(emailSpan);
+    badge.appendChild(logoutBtn);
+    document.body.appendChild(badge);
   }
 
   // Desplegar/ocultar caja de solicitud
